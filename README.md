@@ -13,3 +13,5 @@ Den Schulalltag einfacher, übersichtlicher und planbarer gestalten.
 
 
 Pitch: https://2627-3chif-wmc-syp-projects.github.io/NotenTracker/
+
+Project Proposal: [ProjectProposal.md](docs/ProjectProposal.md)
