@@ -1,0 +1,507 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NotenTracker | HTL Leonding</title>
+
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css">
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/theme/black.css">
+
+<style>
+:root {
+  --blue: #3987ff;
+  --cyan: #38d9f5;
+  --dark: #080e1b;
+  --panel: #111d31;
+  --muted: #9aacc5;
+}
+
+.reveal {
+  font-family: Arial, sans-serif;
+  color: #f3f7ff;
+  font-size: 24px;
+}
+
+.reveal .slides {
+  text-align: left;
+}
+
+.reveal h1, .reveal h2, .reveal h3 {
+  color: #fff;
+  text-transform: none;
+  font-weight: 750;
+}
+
+.reveal h1 { font-size: 2.7em; }
+.reveal h2 { font-size: 1.8em; }
+.reveal h3 { font-size: 1em; }
+
+.accent { color: var(--cyan); }
+.muted { color: var(--muted); }
+
+.eyebrow {
+  color: var(--cyan);
+  text-transform: uppercase;
+  font-size: .55em;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+
+.subtitle {
+  font-size: 1.05em;
+  color: var(--muted);
+  max-width: 850px;
+  line-height: 1.5;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 17px;
+  background: linear-gradient(135deg,var(--blue),var(--cyan));
+  font-size: 1.3em;
+  font-weight: 900;
+  color: white;
+  margin-bottom: 25px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 18px;
+  margin-top: 25px;
+}
+
+.grid.three {
+  grid-template-columns: repeat(3,1fr);
+}
+
+.card {
+  background: rgba(17,29,49,.9);
+  border: 1px solid rgba(120,160,220,.15);
+  border-radius: 17px;
+  padding: 22px;
+  min-height: 110px;
+}
+
+.card h3 {
+  color: var(--cyan);
+  margin: 0 0 12px;
+  font-size: .95em;
+}
+
+.card p {
+  color: #bdcbe0;
+  font-size: .68em;
+  line-height: 1.45;
+}
+
+.emoji {
+  font-size: 1.5em;
+  margin-bottom: 10px;
+}
+
+.metric {
+  font-size: 2.2em;
+  font-weight: 800;
+  color: var(--cyan);
+}
+
+.metric-label {
+  color: var(--muted);
+  font-size: .65em;
+}
+
+.highlight {
+  background: linear-gradient(110deg,
+    rgba(57,135,255,.2),
+    rgba(56,217,245,.08));
+  border: 1px solid rgba(56,217,245,.35);
+  border-radius: 18px;
+  padding: 28px;
+  margin-top: 25px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  align-items: center;
+}
+
+.list {
+  padding-left: 25px;
+  color: #c4d2e7;
+  font-size: .78em;
+  line-height: 1.8;
+}
+
+.list li::marker { color: var(--cyan); }
+
+.dashboard {
+  background: #0e192a;
+  border: 1px solid #263d5c;
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: 0 15px 50px #0005;
+}
+
+.dashboard-top {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: .6em;
+  margin-bottom: 20px;
+}
+
+.grade-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #17263d;
+  border-radius: 10px;
+  padding: 12px 15px;
+  margin: 9px 0;
+  font-size: .7em;
+}
+
+.grade {
+  background: #203d62;
+  color: var(--cyan);
+  border-radius: 8px;
+  padding: 5px 13px;
+  font-weight: bold;
+}
+
+.tag {
+  display: inline-block;
+  padding: 7px 12px;
+  background: #172c48;
+  color: var(--cyan);
+  border-radius: 30px;
+  font-size: .55em;
+  margin: 5px;
+}
+
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 12px;
+  margin-top: 35px;
+}
+
+.step {
+  border-top: 3px solid var(--blue);
+  background: var(--panel);
+  border-radius: 0 0 13px 13px;
+  padding: 17px;
+  font-size: .65em;
+}
+
+.step strong {
+  color: var(--cyan);
+  display: block;
+  margin-bottom: 10px;
+}
+
+.small {
+  font-size: .65em;
+  color: var(--muted);
+}
+
+.center { text-align: center; }
+
+.center .subtitle {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.reveal .progress { color: var(--cyan); }
+.reveal .controls { color: var(--cyan); }
+
+.reveal .slide-number {
+  color: var(--muted);
+  background: transparent;
+}
+
+@media(max-width:700px) {
+  .grid, .grid.three, .columns {
+    grid-template-columns: 1fr;
+  }
+  .timeline {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- FOLIE 1: TITEL -->
+<section class="center">
+  <div class="logo">N</div>
+  <div class="eyebrow">HTL LEONDING · PROJEKTPITCH</div>
+  <h1>Noten<span class="accent">Tracker</span></h1>
+
+  <p class="subtitle">
+    Deine Noten. Jederzeit im Überblick.
+  </p>
+
+  <div style="margin-top:35px">
+    <span class="tag">Notenverwaltung</span>
+    <span class="tag">Transparenz</span>
+    <span class="tag">Digitale Schule</span>
+  </div>
+
+  <p class="small" style="margin-top:45px">
+    Ein Projekt zur Verbesserung des digitalen Schulalltags
+  </p>
+</section>
+
+
+<!-- FOLIE 2: AUSGANGSSITUATION -->
+<section>
+  <div class="eyebrow">01 · INITIAL SITUATION</div>
+  <h2>Das Problem im Schulalltag</h2>
+
+  <p class="subtitle">
+    Wie erfährt man eigentlich, wie es aktuell um die eigenen Noten steht?
+  </p>
+
+  <div class="grid three">
+    <div class="card">
+      <div class="emoji">🙋</div>
+      <h3>Nachfragen</h3>
+      <p>Schüler müssen ihre Lehrer kontaktieren, um ihre aktuellen Noten zu erfahren.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🔄</div>
+      <h3>Wiederholen</h3>
+      <p>Nach jeder Schularbeit oder Prüfung muss erneut nachgefragt werden.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">⏳</div>
+      <h3>Zeitverlust</h3>
+      <p>Jede Lehrkraft einzeln zu kontaktieren kostet Zeit und Aufwand.</p>
+    </div>
+  </div>
+
+  <div class="highlight center">
+    <h3>Unsere Problemstellung</h3>
+    <p class="subtitle">
+      Es fehlt eine zentrale und jederzeit verfügbare Übersicht
+      über die eigenen schulischen Leistungen.
+    </p>
+  </div>
+</section>
+
+
+<!-- FOLIE 3: LÖSUNG -->
+<section>
+  <div class="eyebrow">02 · UNSERE LÖSUNG</div>
+  <h2>Eine Plattform. Alle Noten.</h2>
+
+  <div class="columns">
+    <div>
+      <p class="subtitle">
+        Der NotenTracker ermöglicht Schülern und Lehrern
+        eine einfache und zentrale Verwaltung von Schulnoten.
+      </p>
+
+      <ul class="list">
+        <li>Alle Fächer und Noten auf einen Blick</li>
+        <li>Noten durch Lehrkräfte verwalten</li>
+        <li>Neue Noten hinzufügen</li>
+        <li>Bestehende Noten bearbeiten und löschen</li>
+        <li>Aktualisierte Noten jederzeit einsehen</li>
+      </ul>
+
+      <div class="highlight">
+        <strong class="accent">
+          Weniger Nachfragen. Mehr Transparenz.
+        </strong>
+      </div>
+    </div>
+
+    <div class="dashboard">
+      <div class="dashboard-top">
+        <span>NOTENTRACKER</span>
+        <span>Schüler-Dashboard</span>
+      </div>
+
+      <h3>Meine Fächer</h3>
+
+      <div class="grade-row">
+        <span>Mathematik</span>
+        <span class="grade">2</span>
+      </div>
+
+      <div class="grade-row">
+        <span>Programmieren</span>
+        <span class="grade">1</span>
+      </div>
+
+      <div class="grade-row">
+        <span>Englisch</span>
+        <span class="grade">3</span>
+      </div>
+
+      <div class="grade-row">
+        <span>Netzwerktechnik</span>
+        <span class="grade">3</span>
+      </div>
+
+      <p class="small">Illustrative Beispieldaten</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- FOLIE 4: ZIELE UND STAKEHOLDER -->
+<section>
+  <div class="eyebrow">03 · ZIELE & STAKEHOLDER</div>
+  <h2>Was wollen wir erreichen?</h2>
+
+  <div class="grid">
+    <div class="card">
+      <h3>📚 Zentrale Übersicht</h3>
+      <p>Schüler sehen alle zugewiesenen Fächer und Noten auf einer Seite.</p>
+    </div>
+
+    <div class="card">
+      <h3>👨‍🏫 Einfache Verwaltung</h3>
+      <p>Lehrkräfte können Noten ihrer Klassen und Fächer verwalten.</p>
+    </div>
+
+    <div class="card">
+      <h3>🔄 Aktualität</h3>
+      <p>Änderungen werden nach dem Aktualisieren der Seite sichtbar.</p>
+    </div>
+
+    <div class="card">
+      <h3>🔐 Datenschutz</h3>
+      <p>Nur berechtigte Personen können auf die jeweiligen Notendaten zugreifen.</p>
+    </div>
+  </div>
+
+  <div class="highlight">
+    <strong class="accent">Wer profitiert?</strong>
+    <p>
+      Schüler erhalten einen besseren Überblick, Lehrer sparen Zeit
+      und die Schule verbessert ihre digitale Infrastruktur.
+      Auch Eltern können informiert werden.
+    </p>
+  </div>
+</section>
+
+
+<!-- FOLIE 5: CHANCEN UND RISIKEN -->
+<section>
+  <div class="eyebrow">04 · CHANCEN & RISIKEN</div>
+  <h2>Was müssen wir beachten?</h2>
+
+  <div class="columns">
+    <div>
+      <h3 class="accent">Chancen</h3>
+      <ul class="list">
+        <li>Weniger Rückfragen an Lehrer</li>
+        <li>Mehr Transparenz für Schüler</li>
+        <li>Bessere Leistungsübersicht</li>
+        <li>Einfachere Notenverwaltung</li>
+        <li>Digitalisierung der Schule</li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 style="color:#ff8c8c">Risiken</h3>
+      <ul class="list">
+        <li>Unberechtigter Datenzugriff</li>
+        <li>Fehlerhafte Notenberechnungen</li>
+        <li>Verlust gespeicherter Daten</li>
+        <li>Geringe Akzeptanz bei Lehrern</li>
+        <li>Zeitliche Verzögerungen</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="highlight">
+    <strong class="accent">Unsere Gegenmaßnahmen:</strong>
+    <p>
+      Sichere Anmeldung, klare Zugriffsrechte, regelmäßige Backups,
+      ausführliche Tests und eine einfache Benutzeroberfläche.
+    </p>
+  </div>
+
+  <p class="small">
+    Datenschutz und Datensicherheit haben immer Vorrang vor zusätzlichem Komfort.
+  </p>
+</section>
+
+<!-- FOLIE 6: ABSCHLUSS -->
+<section class="center">
+  <div class="eyebrow">06 · UNSERE VISION</div>
+
+  <div class="logo">N</div>
+
+  <h1>
+    Mehr Überblick.<br>
+    <span class="accent">Weniger Aufwand.</span>
+  </h1>
+
+  <p class="subtitle">
+    Wir möchten den Schulalltag für Schüler und Lehrer
+    einfacher, transparenter und effizienter gestalten.
+  </p>
+
+  <div class="highlight">
+    <h2>NotenTracker</h2>
+    <p class="subtitle">
+      Deine Noten. Jederzeit im Überblick.
+    </p>
+  </div>
+
+  <h3 style="margin-top:45px">Vielen Dank!</h3>
+  <p class="small">Habt ihr noch Fragen?</p>
+
+  <p class="small" style="margin-top:35px">
+    NotenTracker · HTL Leonding
+  </p>
+</section>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
+
+<script>
+Reveal.initialize({
+  hash: true,
+  slideNumber: true,
+  progress: true,
+  controls: true,
+  center: false,
+  transition: "slide",
+  transitionSpeed: "default",
+  backgroundTransition: "fade",
+  width: 1280,
+  height: 720,
+  margin: 0.08,
+  minScale: 0.5,
+  maxScale: 1.5
+});
+</script>
+
+</body>
+</html>
