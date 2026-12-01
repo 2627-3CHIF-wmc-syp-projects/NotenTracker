@@ -12,6 +12,6 @@ Der Notentracker ist eine zentrale Plattform zur Verwaltung und Übersicht der S
 Den Schulalltag einfacher, übersichtlicher und planbarer gestalten.
 
 
-Pitch: https://2627-3chif-wmc-syp-projects.github.io/NotenTracker/
+Pitch: https://2627-3chif-wmc-syp-projects.github.io/NotenTracker/pitch/
 
 Project Proposal: [ProjectProposal.md](docs/ProjectProposal.md)
