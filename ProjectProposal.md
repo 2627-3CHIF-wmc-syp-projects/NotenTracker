@@ -79,21 +79,13 @@
 
 ## 4. Planning
 
-> :bulb: **Notes:**
->
-> - Clarify the staffing and financial constraints.
-> - Define rough milestones for the project: **dated, verifiable results**, not activities ("working on the frontend" is not a milestone).
-> - Each work package has **exactly one** person responsible.
-> - Estimate the effort in hours as a **range** (e.g. 20 - 30 h), not as a single number.
 
-| Milestone (verifiable result) | Date | Responsible | Effort (h) |
-| --- | --- | --- | --- |
-| | | | |
 
 ## 5. Technology
 
-> :bulb: **Notes:**
->
-> - Language, framework, data storage, target platform, each with one sentence on **why**.
-> - Technology belongs only here, not in the initial situation or the objectives.
-> - "We want to learn Spring Boot" is not a justification but a personal motivation, and doesn't belong in the proposal.
+- **Language: TypeScript.** Static types catch many errors before the program runs, which matters when grades and averages have to be calculated correctly.
+- **Backend framework: Node.js with Express.** It lets us use TypeScript for both frontend and backend, so the whole team works in one language.
+- **Frontend: React.** It makes it easy to build reusable interface parts, such as grade tables that both the student view and the teacher view need.
+- **Data storage: SQLite.** It stores all data in a single file and needs no separate database server, which keeps setup and backups simple for the school.
+- **Testing: Vitest.** It works directly with TypeScript and lets us automate the test cases needed for our process goal.
+- **Target platform: Web browser (desktop and mobile).** Students and teachers can use it on any device without installing anything.
